@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Package Design | Park Hayan</title>
+
+    <!-- 공통 스타일 -->
+    <link rel="stylesheet" href="com.css">
+    <link rel="stylesheet" href="graphic.css">
+
+    <!-- 패키지 페이지 전용 스타일 -->
+    <link rel="stylesheet" href="graphic.css">
+
+    <link rel="shortcut icon"
+        href="img/페비콘/fi.png"
+        type="image/x-icon">
+
+    <style>
+        /* =========================
+           PACKAGE PAGE POPUP
+        ========================= */
+
+        .detail-popup {
+            display: none;
+
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100vh;
+
+            background: #fff;
+
+            z-index: 9999;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* 팝업 상단 */
+        .popup-header {
+            position: sticky;
+            top: 0;
+
+            width: 100%;
+            height: 70px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 0 5%;
+
+            background: rgba(255, 255, 255, 0.95);
+
+            z-index: 10;
+        }
+
+        .popup-header p {
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        /* 닫기 버튼 */
+        .popup-close {
+            width: 40px;
+            height: 40px;
+
+            border: none;
+            background: none;
+
+            font-size: 28px;
+
+            cursor: pointer;
+        }
+
+        /* 상세페이지 이미지 영역 */
+        .popup-content {
+            width: 100%;
+            max-width: 1000px;
+
+            margin: 0 auto;
+
+            text-align: center;
+        }
+
+        .popup-content img {
+            display: block;
+
+            width: 100%;
+            height: auto;
+
+            margin: 0 auto;
+        }
+
+        /* 썸네일 클릭 커서 */
+        .card-link {
+            cursor: pointer;
+        }
+
+
+
+
+        /* 추가 */
+
+
+.graphic-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid #9E9E94;
+    background-color: #FFFFF7;
+ 
+}
+
+
+
+.graphic-card {
+    
+    min-width: 0;
+    padding: 14px 13px 13px;
+    
+    border-right: 1px solid #D0D0C7;
+    background-color: #FFFFF7;
+
+    transition: background-color 0.25s ease;
+}
+
+.graphic-card:last-child {
+    border-right: 0;
+}
+
+.card-link {
+    display: block;
+    width: 100%;
+    color: #1D1D1B;
+}
+
+.card-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.45 / 1;
+    overflow: hidden;
+    background-color: #D9D9D9;
+}
+
+
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.45s ease;
+}
+
+
+/* 이미지 번호 */
+
+.image-number {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+
+    min-width: 24px;
+    height: 18px;
+    padding: 0 5px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid #D0D0C7;
+    border-radius: 20px;
+
+    background-color: #FFFFF7;
+    color: #1D1D1B;
+    font-size: 8px;
+    line-height: 1;
+}
+
+
+
+.card-image .btn-group{
+    position: absolute;
+    bottom: 20px;
+    left: 50px;
+    transform: translateX(50%);
+    min-width: 26px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    line-height: 1;
+    border: 10px solid red;
+  
+
+}
+
+.card-image .btn-group .btn2
+{ font-size: 16px;
+color: #FFFFF7;
+background-color: #1D1D1B;
+margin: 0 5px;
+}
+
+/* 카드 설명 */
+
+.card-info {
+    padding-top: 10px;
+    
+}
+
+.card-info h4 {
+    margin: 0 0 5px;
+    color: #1D1D1B;
+    font-family: 'Paperozi', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.card-info p {
+    margin-bottom: 20px;
+    padding: auto;
+    color: #666666;
+    font-size: 14px;
+    font-weight: 300;
+   
+}
+
+
+/* 카드 호버 */
+
+.graphic-card:hover {
+    background-color: #F2F2EA;
+}
+
+.graphic-card:hover .card-image img {
+    transform: scale(1.035);
+}
+
+
+.project-tabs {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin: 0 0 30px;
+    padding: 0 0 12px;
+    border-bottom: 1px solid #666666;
+}
+
+.project-tabs .tab {
+    display: inline-flex;
+    align-items: center;
+    color: #92928B;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1.4;
+    transition: color 0.25s ease;
+  
+    text-transform: capitalize;
+}
+
+.project-tabs .tab:hover,
+.project-tabs .tab.active {
+    color: #1D1D1B;
+}
+
+.project-tabs .tab.active {
+    font-weight: 600;
+}
+
+
+
+
+
+
+@media (max-width: 900px) {
+
+    .graphic-projects {
+        width: 90%;
+        padding: 90px 0 100px;
+    }
+
+    .project-heading {
+        margin-bottom: 42px;
+    }
+
+    .graphic-category {
+        margin-bottom: 42px;
+    }
+
+    .graphic-card {
+        padding: 10px;
+    }
+
+    .card-info h4 {
+        font-size: 10px;
+    }
+
+    .card-info p {
+        font-size: 9px;
+    }
+}
+
+
+/* -----------------------------------------
+   10. MOBILE
+----------------------------------------- */
+
+@media (max-width: 600px) {
+
+    .graphic-page {
+        padding-top: 45px;
+    }
+
+    .graphic-projects {
+        width: 88%;
+        padding: 65px 0 75px;
+    }
+
+    .project-heading {
+        margin-bottom: 35px;
+    }
+
+    .project-heading h2 {
+        font-size: 48px;
+    }
+
+    .project-heading p {
+        font-size: 11px;
+    }
+
+    .project-tabs {
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .project-tabs .tab {
+        font-size: 11px;
+    }
+
+    .graphic-category {
+        margin-bottom: 35px;
+    }
+
+    .category-title {
+        min-height: 30px;
+        padding-bottom: 8px;
+    }
+
+    .category-title h3 {
+        font-size: 13px;
+    }
+
+    .category-title>p {
+        font-size: 9px;
+    }
+
+    /* 모바일에서도 와이어프레임의 3열 카드 유지 */
+    .graphic-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .graphic-card {
+        padding: 6px;
+    }
+
+    .card-image {
+        aspect-ratio: 1 / 1;
+    }
+
+    .card-image .btn-group{
+       left: 50%;
+       bottom: 50%;
+       gap: 5px;
+       display: grid;
+       grid-template-columns: 1fr;
+       transform: translate(-50%, -50%);
+       
+       
+        
+    }
+
+     .card-image .btn-group .btn2{
+        font-size: 10px;
+        text-wrap: nowrap;
+        
+        
+    
+
+     }
+
+    .card-info {
+        padding-top: 7px;
+    }
+
+    .card-info h4 {
+        font-size: 8px;
+        margin-bottom: 3px;
+    }
+
+    .card-info .btn-group {display: grid; grid-template-columns: 1fr; justify-content: center;}
+
+    .card-info .btn-group .btn2{
+        text-wrap: nowrap; font-size: 11px; 
+        border-radius: 0%;}
+
+    .card-info p {
+        font-size: 7px;
+        line-height: 1.35;
+    }
+
+    .web-project-grid {
+        column-gap: 9px;
+        row-gap: 18px;
+    }
+
+    .web-project-card .card-info h4 {
+        font-size: 9px;
+    }
+
+    .web-project-card .card-info p {
+        font-size: 8px;
+    }
+
+    .graphic-footer {
+        min-height: 60px;
+        padding: 15px 6%;
+    }
+
+    .graphic-footer p,
+    .graphic-footer .top-button {
+        font-size: 8px;
+    }
+}
+
+
+
+/* =========================
+   DETAIL PAGE POPUP
+========================= */
+
+/* 팝업 전체 */
+.detail-popup {
+    display: none;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    background: #fff;
+
+    z-index: 9999;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+
+/* 팝업 상단 */
+.popup-header {
+    position: sticky;
+    top: 0;
+
+    width: 100%;
+    height: 70px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 5%;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    z-index: 10;
+}
+
+
+/* 팝업 제목 */
+.popup-header p {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+
+/* 닫기 버튼 */
+.popup-close {
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    background: none;
+
+    font-size: 28px;
+
+    cursor: pointer;
+}
+
+
+/* 상세페이지 이미지 영역 */
+.popup-content {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+
+/* 전체 상세페이지 이미지 */
+.popup-content img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0 auto;
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            <a href="index.html">Park Hayan</a>
+        </div>
+
+        <nav class="nav">
+            <ul class="menu">
+
+                <li class="menu-item">
+                    <a href="index.html#s1">ABOUT</a>
+                </li>
+
+                <li class="menu-item">
+                    <a href="index.html#WEB">WEB PROJECT</a>
+                </li>
+
+                <li class="menu-item">
+                    <a href="graphic.html">GRAPHIC DESIGN</a>
+                </li>
+
+                <li class="menu-item">
+                    <a href="index.html#contact">CONTACT</a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </header>
+
+
+    
+
+
+      <!-- PROJECT CONTENT -->
+        <section class="graphic-projects">
+
+            <div class="project-heading">
+
+                <h2>Projects</h2>
+            </div>
+
+
+            <!-- PROJECT CATEGORY TAB -->
+            <div class="project-tabs">
+
+                <a href="index.html" class="tab">
+                    <h3> Web Project</h3>
+                </a>
+
+                <a href="graphic.html" class="tab ">
+                    <h3>Graphic Design</h3>
+                </a>
+
+                <a href="package.html" class="tab active">
+                    <h3>Packaging design</h3>
+                </a>
+
+            </div>
+
+
+
+    <!-- 01. Packaging design -->
+    <section class="graphic-category" id="detail">
+
+        <div class="category-title">
+
+            <div>
+                <h3>Packaging design </h3>
+            </div>
+
+            <p>패키지 디자인</p>
+
+        </div>
+
+
+        <div class="graphic-grid">
+
+            <!-- PACKAGE DESIGN 01 -->
+            <article class="graphic-card">
+
+                <a href="#"
+                    class="card-link"
+                    data-detail="img/패키징 풀 이미지.jpg">
+
+                    <div class="card-image">
+
+                        <img src="img/치약박스 연출샷.png"
+                            alt="퓨어덴탈 치약 패키지 디자인">
+
+                        <span class="image-number">
+                            illustrator / chat GPT / Nano banana3
+                        </span>
+
+                    </div>
+
+                    <div class="card-info">
+
+                        <h4>가상브랜드 '퓨어덴탈'</h4>
+
+                        <p>
+                            가상 브랜드 퓨어덴탈의 퓨어덴트 박스 패키징
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         DETAIL POPUP
+    ========================= -->
+
+    <div class="detail-popup">
+
+        <!-- POPUP HEADER -->
+        <div class="popup-header">
+
+            <p>PACKAGE DESIGN DETAIL</p>
+
+            <button type="button" class="popup-close">
+                &times;
+            </button>
+
+        </div>
+
+
+        <!-- POPUP IMAGE -->
+        <div class="popup-content">
+
+            <img src="" alt="퓨어덴탈 패키지 디자인 상세 이미지">
+
+        </div>
+
+    </div>
+
+
+    <!-- JQUERY -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
+    <!-- POPUP SCRIPT -->
+    <script>
+
+        $(document).ready(function () {
+
+            // 썸네일 클릭
+            $('#detail .card-link').click(function (e) {
+
+                e.preventDefault();
+
+                let detailImg = $(this).attr('data-detail');
+
+                $('.popup-content img').attr('src', detailImg);
+
+                $('.detail-popup').scrollTop(0);
+
+                $('.detail-popup').fadeIn(300);
+
+                $('body').css('overflow', 'hidden');
+
+            });
+
+
+            // 닫기 버튼
+            $('.popup-close').click(function () {
+
+                $('.detail-popup').fadeOut(300);
+
+                $('body').css('overflow', '');
+
+            });
+
+
+            // ESC 키로 팝업 닫기
+            $(document).keydown(function (e) {
+
+                if (e.key === 'Escape') {
+
+                    $('.detail-popup').fadeOut(300);
+
+                    $('body').css('overflow', '');
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
